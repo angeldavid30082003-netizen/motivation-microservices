@@ -1,0 +1,9 @@
+[MASTER]
+ignore=tests
+load-plugins=pylint.extensions.docparams
+
+[MESSAGES CONTROL]
+disable=C0114,C0115,C0116
+
+[FORMAT]
+max-line-length=100

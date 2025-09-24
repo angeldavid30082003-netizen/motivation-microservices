@@ -1,0 +1,34 @@
+version: "3.9"
+services:
+  energy-controller:
+    build: ./energy-controller
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/energydb
+
+  metering-service:
+    build: ./metering-service
+    ports:
+      - "8001:8000"
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/energydb
+
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER=user
+      POSTGRES_PASSWORD=password
+      POSTGRES_DB=energydb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
